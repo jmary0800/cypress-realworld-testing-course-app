@@ -27,6 +27,7 @@ export class HomePage extends BasePage {
     return this.courseCard(index).find("a").contains("Get started")
   }
   checkCourseComplete(index:number){
+    cy.getByData(`course-${index}`).find('[data-test= "lesson-upcoming-2"]').should('not.exist')
     return this.getByData(`course-${index}`).find('[data-test= "lesson-complete-2"]').should('exist')
   }
 }
